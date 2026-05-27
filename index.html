@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Moonrise Elsewhere is a moonlit virtual-world art project for avatars, images, symbols, sounds, and fragments of becoming."
+    />
+    <title>Moonrise Elsewhere</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient-layer" aria-hidden="true">
+      <span class="particle particle-one"></span>
+      <span class="particle particle-two"></span>
+      <span class="particle particle-three"></span>
+      <span class="particle particle-four"></span>
+    </div>
+
+    <main>
+      <section class="landing" id="enter-elsewhere" aria-labelledby="site-title">
+        <div class="landing__sky" aria-hidden="true"></div>
+
+        <!-- Edit the moon image paths and mood colors in style.css; edit state behavior in script.js. -->
+        <div class="moon-stage" aria-hidden="true">
+          <div class="moon">
+            <div class="moon__texture"></div>
+            <div class="moon__signal"></div>
+          </div>
+        </div>
+
+        <div class="landing__content">
+          <!-- Main project title and first-screen copy. -->
+          <p class="landing__kicker">virtual-world passage</p>
+          <h1 id="site-title">MOONRISE ELSEWHERE</h1>
+          <p class="subtitle">A moonlit passage to my virtual self.</p>
+          <p class="statement">
+            When the moon rises, another self becomes visible.<br />
+            Moonrise Elsewhere is a virtual-world art project for avatars,
+            images, symbols, sounds, and fragments of becoming.
+          </p>
+          <button class="enter-button" type="button" data-enter>
+            Enter Elsewhere
+          </button>
+        </div>
+      </section>
+
+      <section class="moonrise-map" id="moonrise-map" aria-labelledby="map-title">
+        <div class="section-shell">
+          <p class="section-eyebrow">Moonrise Map</p>
+          <h2 id="map-title">Places inside the elsewhere</h2>
+          <p class="section-intro">
+            A simple constellation of thresholds, rooms, and future signals.
+          </p>
+
+          <!-- Add, remove, or rename world places here. Match href values to section IDs below. -->
+          <div class="constellation" aria-label="Moonrise Elsewhere map">
+            <a class="map-node map-node--gate" href="#the-gate">
+              <span class="node-orbit"></span>
+              <span class="node-dot"></span>
+              <span class="node-label">The Gate</span>
+            </a>
+            <a class="map-node map-node--avatar" href="#the-avatar">
+              <span class="node-orbit"></span>
+              <span class="node-dot"></span>
+              <span class="node-label">The Avatar</span>
+            </a>
+            <a class="map-node map-node--gallery" href="#moonrise-gallery">
+              <span class="node-orbit"></span>
+              <span class="node-dot"></span>
+              <span class="node-label">Moonrise Gallery</span>
+            </a>
+            <a class="map-node map-node--archive" href="#moonrise-archive">
+              <span class="node-orbit"></span>
+              <span class="node-dot"></span>
+              <span class="node-label">Moonrise Archive</span>
+            </a>
+            <a class="map-node map-node--echoes" href="#echoes">
+              <span class="node-orbit"></span>
+              <span class="node-dot"></span>
+              <span class="node-label">Echoes</span>
+            </a>
+            <a class="map-node map-node--fragments" href="#fragments">
+              <span class="node-orbit"></span>
+              <span class="node-dot"></span>
+              <span class="node-label">Fragments</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="world-section world-section--gate" id="the-gate" aria-labelledby="gate-title">
+        <div class="section-shell split-layout">
+          <div>
+            <p class="section-eyebrow">The Gate</p>
+            <h2 id="gate-title">A threshold for the visible self</h2>
+          </div>
+          <div class="manifesto">
+            <!-- Edit this manifesto text as the project develops. -->
+            <p>I do not enter elsewhere to escape reality.</p>
+            <p>I enter it to see what reality cannot hold.</p>
+            <p>The moon is not a background.</p>
+            <p>It is a threshold.</p>
+            <p>It changes as I move.</p>
+            <p>It remembers what I cannot yet name.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="world-section" id="the-avatar" aria-labelledby="avatar-title">
+        <div class="section-shell split-layout">
+          <div>
+            <p class="section-eyebrow">The Avatar</p>
+            <h2 id="avatar-title">Virtual self placeholder</h2>
+            <p class="section-intro">
+              A future home for avatar studies, body fragments, masks, gestures,
+              and forms of becoming.
+            </p>
+          </div>
+          <div class="avatar-placeholder" aria-label="Avatar placeholder">
+            <div class="avatar-ring"></div>
+            <div class="avatar-face"></div>
+            <div class="avatar-shadow"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="world-section" id="moonrise-gallery" aria-labelledby="gallery-title">
+        <div class="section-shell">
+          <p class="section-eyebrow">Moonrise Gallery</p>
+          <h2 id="gallery-title">Image rooms for future works</h2>
+          <!-- Replace these placeholders with artwork thumbnails later. -->
+          <div class="gallery-grid">
+            <article class="gallery-tile"><span>Image / apparition 01</span></article>
+            <article class="gallery-tile"><span>Image / apparition 02</span></article>
+            <article class="gallery-tile"><span>Image / apparition 03</span></article>
+            <article class="gallery-tile"><span>Image / apparition 04</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="world-section" id="moonrise-archive" aria-labelledby="archive-title">
+        <div class="section-shell split-layout">
+          <div>
+            <p class="section-eyebrow">Moonrise Archive</p>
+            <h2 id="archive-title">Version log and field notes</h2>
+          </div>
+          <ol class="archive-list">
+            <li>
+              <time datetime="2026-05-26">v0.1</time>
+              <span>First local draft: moon, map, placeholders, and manifesto.</span>
+            </li>
+            <li>
+              <time datetime="2026-05">future note</time>
+              <span>Add avatar material, symbols, images, and sound sketches.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="world-section" id="echoes" aria-labelledby="echoes-title">
+        <div class="section-shell split-layout">
+          <div>
+            <p class="section-eyebrow">Echoes</p>
+            <h2 id="echoes-title">Sound signals waiting below the surface</h2>
+            <p class="section-intro">
+              A future room for tones, field recordings, voice fragments, or
+              quiet loops.
+            </p>
+          </div>
+          <div class="sound-placeholder" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="world-section" id="fragments" aria-labelledby="fragments-title">
+        <div class="section-shell">
+          <p class="section-eyebrow">Fragments</p>
+          <h2 id="fragments-title">Short texts, symbols, and worldbuilding notes</h2>
+          <div class="fragment-grid">
+            <article>
+              <span class="fragment-symbol">01</span>
+              <p>The island is not a place. It is a frequency.</p>
+            </article>
+            <article>
+              <span class="fragment-symbol">02</span>
+              <p>A second face appears only under borrowed light.</p>
+            </article>
+            <article>
+              <span class="fragment-symbol">03</span>
+              <p>Every passage leaves a silver trace.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

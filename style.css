@@ -1,0 +1,806 @@
+/* Moonrise Elsewhere v0.1
+   Edit the variables below to quickly change the site's moon, colors, and mood. */
+:root {
+  --bg-deep: #030711;
+  --bg-night: #071223;
+  --bg-blue: #0b1d34;
+  --moon-image: url("assets/images/moons/processed/moon-real-white-normalized.png");
+  --moon-glow: rgba(232, 238, 255, 0.72);
+  --moon-haze: rgba(158, 178, 216, 0.2);
+  --accent: #e8d79d;
+  --accent-cool: #9fc7ff;
+  --text: #f4f0df;
+  --muted: #a9b3c5;
+  --line: rgba(229, 236, 255, 0.16);
+  --panel: rgba(7, 15, 30, 0.6);
+  --signal: rgba(133, 255, 235, 0);
+  --max-width: 1120px;
+  --space-side: clamp(1.25rem, 4vw, 4rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 50% 18%, var(--moon-haze), transparent 32rem),
+    linear-gradient(180deg, var(--bg-night), var(--bg-deep) 42%, #02040a);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  content: "";
+  background:
+    radial-gradient(circle at 15% 24%, rgba(255, 255, 255, 0.08) 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.1) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 72%, rgba(255, 255, 255, 0.08) 0 1px, transparent 2px),
+    radial-gradient(circle at 28% 84%, rgba(255, 255, 255, 0.06) 0 1px, transparent 2px);
+  background-size: 23rem 23rem, 31rem 31rem, 19rem 19rem, 29rem 29rem;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  content: "";
+  background:
+    linear-gradient(115deg, transparent 0 35%, rgba(184, 204, 255, 0.05) 48%, transparent 64%),
+    radial-gradient(circle at 50% 120%, rgba(232, 215, 157, 0.11), transparent 34rem);
+  animation: nightDrift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 1.5rem rgba(210, 226, 255, 0.45);
+  opacity: 0.55;
+  animation: floatParticle 14s ease-in-out infinite;
+}
+
+.particle-one {
+  top: 21%;
+  left: 14%;
+}
+
+.particle-two {
+  top: 64%;
+  left: 82%;
+  animation-delay: -4s;
+}
+
+.particle-three {
+  top: 78%;
+  left: 24%;
+  animation-delay: -8s;
+}
+
+.particle-four {
+  top: 35%;
+  left: 69%;
+  animation-delay: -11s;
+}
+
+.landing {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: clamp(2rem, 5vw, 5rem) var(--space-side);
+  place-items: start center;
+  overflow: hidden;
+}
+
+.landing__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.1), transparent 18rem),
+    radial-gradient(circle at 50% 88%, rgba(232, 215, 157, 0.09), transparent 24rem),
+    linear-gradient(180deg, rgba(8, 18, 34, 0.32), rgba(2, 5, 12, 0.92));
+}
+
+.landing__content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 48rem);
+  margin-top: clamp(25rem, 54vh, 36rem);
+  text-align: center;
+}
+
+.landing__kicker,
+.section-eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--accent);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 9vw, 8.2rem);
+  letter-spacing: 0;
+  text-shadow: 0 0 2.2rem rgba(210, 225, 255, 0.18);
+}
+
+h2 {
+  max-width: 48rem;
+  font-size: clamp(2.2rem, 6vw, 5.3rem);
+}
+
+.subtitle {
+  margin: 1rem auto 0;
+  color: #fff7d9;
+  font-size: clamp(1.1rem, 2.4vw, 1.65rem);
+}
+
+.statement,
+.section-intro {
+  color: var(--muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+  line-height: 1.8;
+}
+
+.statement {
+  max-width: 42rem;
+  margin: 1.25rem auto 2rem;
+}
+
+.enter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  color: var(--bg-deep);
+  background: linear-gradient(135deg, #fff8dd, #c6d8ff);
+  box-shadow: 0 0 2rem rgba(229, 236, 255, 0.24);
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+
+.enter-button:hover,
+.enter-button:focus-visible {
+  box-shadow: 0 0 3rem var(--moon-glow);
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+}
+
+.moon-stage {
+  position: absolute;
+  top: clamp(3.5rem, 10vh, 7rem);
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  width: clamp(13rem, 32vw, 26rem);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translateX(-50%);
+}
+
+.moon-stage::before,
+.moon-stage::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.moon-stage::before {
+  inset: -36%;
+  background: radial-gradient(circle, var(--moon-glow), transparent 62%);
+  filter: blur(1.5rem);
+  opacity: 0.42;
+  animation: moonBreath 7s ease-in-out infinite;
+}
+
+.moon-stage::after {
+  inset: -12%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 4rem rgba(255, 255, 255, 0.04);
+}
+
+.moon {
+  position: relative;
+  width: 82%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #02040a var(--moon-image) center / cover no-repeat;
+  box-shadow:
+    0 0 2.2rem var(--moon-glow),
+    0 0 7rem var(--moon-haze),
+    inset 0 0 1.8rem rgba(255, 255, 255, 0.04);
+  transition: background 700ms ease, box-shadow 700ms ease, filter 700ms ease;
+}
+
+.moon__texture {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 44%, transparent 0 54%, rgba(0, 0, 0, 0.18) 74%, rgba(0, 0, 0, 0.34)),
+    linear-gradient(120deg, transparent 12%, rgba(255, 255, 255, 0.14), transparent 46%);
+  mix-blend-mode: screen;
+  opacity: 0.34;
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.moon__signal {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 0.48rem, var(--signal) 0.52rem 0.58rem),
+    linear-gradient(90deg, transparent, var(--signal), transparent);
+  opacity: 0.35;
+  transform: translateX(-12%);
+  transition: opacity 400ms ease;
+}
+
+/* Moon image states. Swap these image paths when you add new generated moons. */
+body[data-moon-state="pixel"] {
+  --moon-image: url("assets/images/moons/processed/moon-pixel-warm-normalized.png");
+  --moon-glow: rgba(255, 229, 154, 0.66);
+  --moon-haze: rgba(225, 196, 109, 0.22);
+  --accent: #f2d98d;
+}
+
+body[data-moon-state="red"] {
+  --moon-image: url("assets/images/moons/processed/moon-anime-red-normalized.png");
+  --moon-glow: rgba(255, 78, 88, 0.68);
+  --moon-haze: rgba(174, 24, 45, 0.28);
+  --accent: #ff9a9f;
+}
+
+body[data-moon-state="oil"] {
+  --moon-image: url("assets/images/moons/processed/moon-oil-gold-normalized.png");
+  --moon-glow: rgba(255, 202, 111, 0.78);
+  --moon-haze: rgba(232, 174, 79, 0.26);
+  --accent: #f4d37c;
+}
+
+body[data-moon-state="embroidered"] {
+  --moon-image: url("assets/images/moons/processed/moon-embroidery-green-normalized.png");
+  --moon-glow: rgba(214, 235, 166, 0.64);
+  --moon-haze: rgba(155, 189, 128, 0.22);
+  --accent: #d9e9a5;
+}
+
+body[data-moon-state="dream"] {
+  --moon-image: url("assets/images/moons/processed/moon-dream-purple-normalized.png");
+  --moon-glow: rgba(193, 126, 255, 0.72);
+  --moon-haze: rgba(116, 76, 166, 0.3);
+  --accent: #d5b2ff;
+}
+
+body[data-moon-state="signal"] {
+  --moon-image: url("assets/images/moons/processed/moon-real-white-normalized.png");
+  --moon-glow: rgba(232, 238, 255, 0.72);
+  --moon-haze: rgba(158, 178, 216, 0.2);
+  --accent: #e8d79d;
+  --signal: rgba(229, 236, 255, 0.12);
+}
+
+body[data-moon-state="signal"] .moon {
+  animation: signalTremor 1.25s steps(2, end) infinite;
+  filter: saturate(1.18) contrast(1.05);
+}
+
+body[data-moon-state="signal"] .moon__signal {
+  opacity: 0.8;
+  animation: signalSweep 1.8s linear infinite;
+}
+
+.section-shell {
+  width: min(100%, var(--max-width));
+  margin: 0 auto;
+  padding: clamp(5rem, 10vw, 8rem) var(--space-side);
+}
+
+.moonrise-map {
+  position: relative;
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.08), transparent 28rem),
+    linear-gradient(180deg, rgba(2, 5, 12, 0.2), rgba(7, 16, 31, 0.84));
+}
+
+.constellation {
+  position: relative;
+  display: grid;
+  min-height: clamp(28rem, 58vw, 42rem);
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(232, 215, 157, 0.08), transparent 14rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.03), transparent 45%);
+}
+
+.constellation::before,
+.constellation::after {
+  position: absolute;
+  inset: 14%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  content: "";
+}
+
+.constellation::after {
+  inset: 30%;
+  border-style: dashed;
+  opacity: 0.8;
+}
+
+.map-node {
+  position: absolute;
+  display: grid;
+  width: clamp(6rem, 17vw, 10rem);
+  min-height: 6rem;
+  place-items: center;
+  text-align: center;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.map-node:hover,
+.map-node:focus-visible {
+  color: #fff8da;
+  outline: none;
+  transform: translateY(-0.25rem);
+}
+
+.map-node:hover .node-orbit,
+.map-node:focus-visible .node-orbit {
+  border-color: rgba(255, 248, 218, 0.5);
+  box-shadow: 0 0 2rem rgba(255, 248, 218, 0.18);
+}
+
+.node-orbit {
+  position: absolute;
+  width: 4.7rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(207, 225, 255, 0.24);
+  border-radius: 50%;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.node-dot {
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 1.5rem var(--accent);
+}
+
+.node-label {
+  position: absolute;
+  top: calc(50% + 1.9rem);
+  max-width: 8.5rem;
+  color: inherit;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.map-node--gate {
+  top: 10%;
+  left: 45%;
+}
+
+.map-node--avatar {
+  top: 27%;
+  left: 14%;
+}
+
+.map-node--gallery {
+  top: 25%;
+  right: 11%;
+}
+
+.map-node--archive {
+  bottom: 17%;
+  left: 21%;
+}
+
+.map-node--echoes {
+  right: 22%;
+  bottom: 12%;
+}
+
+.map-node--fragments {
+  top: 52%;
+  left: 46%;
+}
+
+.world-section {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(159, 199, 255, 0.08), transparent 22rem),
+    linear-gradient(180deg, rgba(2, 5, 12, 0.16), rgba(3, 7, 17, 0.84));
+}
+
+.world-section--gate {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(232, 215, 157, 0.12), transparent 24rem),
+    linear-gradient(180deg, rgba(5, 11, 23, 0.82), rgba(2, 5, 12, 0.94));
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(18rem, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.manifesto {
+  display: grid;
+  gap: 0.8rem;
+  color: #fff8df;
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  line-height: 1.32;
+}
+
+.manifesto p {
+  margin: 0;
+}
+
+.avatar-placeholder {
+  position: relative;
+  display: grid;
+  min-height: clamp(19rem, 42vw, 30rem);
+  place-items: center;
+}
+
+.avatar-ring,
+.avatar-face,
+.avatar-shadow {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.avatar-ring {
+  width: min(72vw, 24rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 5rem rgba(159, 199, 255, 0.07), 0 0 4rem rgba(159, 199, 255, 0.09);
+}
+
+.avatar-face {
+  width: min(44vw, 12rem);
+  aspect-ratio: 0.76;
+  border-radius: 48% 48% 42% 42%;
+  background:
+    radial-gradient(circle at 37% 38%, rgba(3, 7, 17, 0.72) 0 4%, transparent 5%),
+    radial-gradient(circle at 63% 38%, rgba(3, 7, 17, 0.72) 0 4%, transparent 5%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(159, 199, 255, 0.28));
+  box-shadow: 0 0 4rem rgba(232, 236, 255, 0.22);
+}
+
+.avatar-shadow {
+  bottom: 8%;
+  width: min(48vw, 16rem);
+  height: 2.4rem;
+  background: rgba(0, 0, 0, 0.42);
+  filter: blur(1.1rem);
+}
+
+.gallery-grid,
+.fragment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.gallery-tile {
+  display: grid;
+  min-height: clamp(12rem, 24vw, 18rem);
+  padding: 1rem;
+  place-items: end start;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle at 62% 28%, rgba(255, 248, 218, 0.18), transparent 6rem),
+    linear-gradient(145deg, rgba(159, 199, 255, 0.16), rgba(255, 255, 255, 0.02));
+  color: #d8e4ff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.archive-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+.archive-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-list time {
+  color: var(--accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sound-placeholder {
+  display: flex;
+  min-height: 15rem;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 2vw, 1.2rem);
+}
+
+.sound-placeholder span {
+  width: 0.18rem;
+  height: 5rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, var(--accent-cool), transparent);
+  box-shadow: 0 0 1.5rem rgba(159, 199, 255, 0.32);
+  animation: echoPulse 2.4s ease-in-out infinite;
+}
+
+.sound-placeholder span:nth-child(2) {
+  height: 8rem;
+  animation-delay: -0.3s;
+}
+
+.sound-placeholder span:nth-child(3) {
+  height: 11rem;
+  animation-delay: -0.6s;
+}
+
+.sound-placeholder span:nth-child(4) {
+  height: 7rem;
+  animation-delay: -0.9s;
+}
+
+.sound-placeholder span:nth-child(5) {
+  height: 4rem;
+  animation-delay: -1.2s;
+}
+
+.fragment-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fragment-grid article {
+  min-height: 13rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.fragment-symbol {
+  display: block;
+  margin-bottom: 3rem;
+  color: var(--accent);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+}
+
+.fragment-grid p {
+  margin: 0;
+  color: #f1eedf;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+@keyframes moonBreath {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes nightDrift {
+  from {
+    transform: translate3d(-1%, -1%, 0);
+  }
+  to {
+    transform: translate3d(1%, 1%, 0);
+  }
+}
+
+@keyframes floatParticle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5rem, -2rem, 0);
+  }
+}
+
+@keyframes signalSweep {
+  from {
+    transform: translateX(-18%);
+  }
+  to {
+    transform: translateX(18%);
+  }
+}
+
+@keyframes signalTremor {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.08rem);
+  }
+}
+
+@keyframes echoPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.7);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .landing {
+    align-items: start;
+    padding-top: 2.25rem;
+  }
+
+  .landing__content {
+    margin-top: clamp(15rem, 44vh, 22rem);
+  }
+
+  .statement br {
+    display: none;
+  }
+
+  .moon-stage {
+    top: 5.5rem;
+    width: clamp(12rem, 64vw, 18rem);
+  }
+
+  .constellation {
+    min-height: 42rem;
+    border-radius: 18rem;
+  }
+
+  .map-node {
+    width: 7.5rem;
+  }
+
+  .map-node--gate {
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .map-node--avatar {
+    top: 22%;
+    left: 5%;
+  }
+
+  .map-node--gallery {
+    top: 24%;
+    right: 4%;
+  }
+
+  .map-node--archive {
+    bottom: 22%;
+    left: 4%;
+  }
+
+  .map-node--echoes {
+    right: 5%;
+    bottom: 20%;
+  }
+
+  .map-node--fragments {
+    top: 48%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .map-node--gate:hover,
+  .map-node--gate:focus-visible,
+  .map-node--fragments:hover,
+  .map-node--fragments:focus-visible {
+    transform: translateX(-50%) translateY(-0.25rem);
+  }
+
+  .split-layout,
+  .gallery-grid,
+  .fragment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-shell {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
